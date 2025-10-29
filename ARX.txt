@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARX | Construction & Renovation Specialists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Brand variables: orange / black / white theme */
+        :root { --brand: #FF6B00; --brand-dark: #e05e00; --brand-contrast: #ffffff; --page-bg: #ffffff; --text-primary: #111111; }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .logo {
+            font-weight: 700;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/cover.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 80vh;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Primary action color (aligned with Facebook page blue) */
+            /* Primary action color (driven by CSS variable) */
+            .btn-primary {
+                background: var(--brand);
+                transition: all 0.3s ease;
+            }
+        
+            .btn-primary:hover {
+                background: var(--brand-dark);
+                transform: translateY(-2px);
+            }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+                background: var(--brand);
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .testimonial-card {
+                border-left: 4px solid var(--brand);
+        }
+        
+        footer {
+            background: #1a1a1a;
+        }
+        
+        .contact-icon {
+                background: var(--brand);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* Logo tweaks: show original logo colors when nav is light */
+        .logo img {
+            background: transparent;
+            opacity: 1;
+            filter: none;
+            transition: opacity 200ms ease, filter 200ms ease;
+        }
+        .logo img:hover { opacity: 1; filter: none; }
+
+        /* Map existing orange utility classes used in markup to the new brand color so templates don't need updating */
+            .text-orange-600 { color: var(--brand) !important; }
+            .bg-orange-600 { background-color: var(--brand) !important; }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#home" class="sr-only focus:inline-block p-2 bg-white text-black z-50">Skip to main content</a>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md z-50" role="navigation" aria-label="Main navigation">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="logo flex items-center bg-transparent">
+                    <img src="assets/logo/Black and Orange Bold Simple Builder Construction Logo (4).png" alt="ARX Construction logo" class="h-32 w-auto">
+                    <span class="sr-only">ARX Construction</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-orange-600 hover:text-orange-700">Home</a>
+                    <a href="#services" class="text-orange-600 hover:text-orange-700">Services</a>
+                    <a href="#projects" class="text-orange-600 hover:text-orange-700">Projects</a>
+                    <a href="#about" class="text-orange-600 hover:text-orange-700">About</a>
+                    <a href="#contact" class="text-orange-600 hover:text-orange-700">Contact</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button class="mobile-menu-button" aria-label="Toggle menu" aria-expanded="false">
+                        <i class="fas fa-bars text-2xl text-orange-600" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div class="mobile-menu hidden md:hidden py-4">
+                <a href="#home" class="block py-2 text-orange-600 hover:text-orange-700">Home</a>
+                <a href="#services" class="block py-2 text-orange-600 hover:text-orange-700">Services</a>
+                <a href="#projects" class="block py-2 text-orange-600 hover:text-orange-700">Projects</a>
+                <a href="#about" class="block py-2 text-orange-600 hover:text-orange-700">About</a>
+                <a href="#contact" class="block py-2 text-orange-600 hover:text-orange-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main id="main-content" role="main">
+
+    <!-- Hero Section -->
+    <section id="home" class="hero flex items-center justify-center text-white">
+        <div class="container mx-auto px-6 text-center">
+            
+            <div class="mt-8">
+                <a href="#contact" class="btn-primary text-white font-semibold py-3 px-8 rounded-lg inline-block" role="button" aria-label="Get a quote">Get a Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subtle divider between hero and content -->
+    <div class="container mx-auto px-6">
+        <hr class="border-t border-gray-200 opacity-60 my-8">
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title">Our Services</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We offer comprehensive construction and maintenance solutions tailored to your specific needs.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="text-orange-600 mb-4">
+                        <i class="fas fa-home text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">House Renovations</h3>
+                    <p class="text-gray-600">Complete home transformations including kitchen and bathroom remodels, extensions, and interior redesigns to modernize your living space.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="text-orange-600 mb-4">
+                        <i class="fas fa-building text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Building Maintenance</h3>
+                    <p class="text-gray-600">Professional maintenance services for apartments and commercial buildings including plumbing, electrical, and structural repairs.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="text-orange-600 mb-4">
+                        <i class="fas fa-hammer text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Steelwork Construction</h3>
+                    <p class="text-gray-600">Custom steel structures, frameworks, and architectural steelwork for both residential and commercial applications.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="text-orange-600 mb-4">
+                        <i class="fas fa-tools text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Interior Fit-Outs</h3>
+                    <p class="text-gray-600">Complete interior solutions including flooring, ceilings, partitions, and custom joinery to create functional and beautiful spaces.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="text-orange-600 mb-4">
+                        <i class="fas fa-paint-roller text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Painting & Decorating</h3>
+                    <p class="text-gray-600">Professional painting services for interiors and exteriors with high-quality materials and meticulous attention to detail.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="text-orange-600 mb-4">
+                        <i class="fas fa-hard-hat text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Project Management</h3>
+                    <p class="text-gray-600">Comprehensive project oversight from conception to completion, ensuring quality, budget adherence, and timely delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title">Our Projects</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Explore our portfolio of completed projects showcasing our craftsmanship and attention to detail.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="relative group overflow-hidden rounded-lg shadow-lg">
+                    <img src="assets/proj1.jpg" alt="Modern kitchen renovation — contemporary kitchen with island and pendant lighting" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Modern Kitchen Renovation</h3>
+                            <p>Complete transformation of a 1980s kitchen into a contemporary culinary space</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="relative group overflow-hidden rounded-lg shadow-lg">
+                    <img src="assets/proj2.jpg" alt="Steel structure office — exposed steel framework and modern glazing" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Steel Structure Office</h3>
+                            <p>Custom steel framework for a modern commercial office building</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="relative group overflow-hidden rounded-lg shadow-lg">
+                    <img src="assets/proj3.jpg" alt="Apartment complex maintenance — residential building exterior" class="w-full h-64 object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <div class="text-white text-center p-4">
+                            <h3 class="text-xl font-bold">Apartment Complex Maintenance</h3>
+                            <p>Year-round maintenance contract for a 50-unit residential building</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="btn-primary text-white font-semibold py-3 px-8 rounded-lg inline-block">Request Our Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold mb-4 section-title">About ARX Construction</h2>
+                    <p class="text-gray-600 mb-4">Founded in 2024, ARX Construction is a dynamic new player in the construction industry, specializing in high-quality renovations, steelwork, and building maintenance services.</p>
+                    <p class="text-gray-600 mb-6">Our team brings together decades of combined experience with a fresh approach to construction, focusing on innovation, sustainability, and client satisfaction.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="text-orange-600 mr-4 mt-1">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Quality Craftsmanship</h4>
+                                <p class="text-gray-600">We use only premium materials and employ skilled tradespeople to ensure exceptional results.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-orange-600 mr-4 mt-1">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Reliable Service</h4>
+                                <p class="text-gray-600">We pride ourselves on meeting deadlines and maintaining clear communication throughout projects.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-orange-600 mr-4 mt-1">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Competitive Pricing</h4>
+                                <p class="text-gray-600">As a new business, we offer competitive rates without compromising on quality.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <img src="assets/WhatsApp Image 2025-10-28 at 11.57.29.jpeg" alt="ARX construction team on site" class="rounded-lg shadow-lg w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-orange-600 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Clients Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-white text-gray-800 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-orange-600 mr-4">
+                            <i class="fas fa-quote-left text-2xl"></i>
+                        </div>
+                        <p class="italic">"ARX transformed our outdated kitchen into a modern masterpiece. Their attention to detail and professionalism was impressive."</p>
+                    </div>
+                    <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Portrait of Sarah Johnson — Homeowner" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-sm text-gray-600">Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-white text-gray-800 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-orange-600 mr-4">
+                            <i class="fas fa-quote-left text-2xl"></i>
+                        </div>
+                        <p class="italic">"The steel framework ARX constructed for our new office exceeded expectations. They delivered on time and within budget."</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Portrait of Michael Chen — Business Owner" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Michael Chen</h4>
+                            <p class="text-sm text-gray-600">Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-white text-gray-800 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-orange-600 mr-4">
+                            <i class="fas fa-quote-left text-2xl"></i>
+                        </div>
+                        <p class="italic">"As property managers, we rely on ARX for all our building maintenance. Their responsive team solves issues quickly and efficiently."</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Portrait of Lisa Rodriguez — Property Manager" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Lisa Rodriguez</h4>
+                            <p class="text-sm text-gray-600">Property Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title">Contact Us</h2>
+            <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Ready to start your project? Get in touch with our team for a free consultation and quote.</p>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600">
+                        </div>
+                        
+                        <div>
+                            <label for="service" class="block text-gray-700 mb-2">Service Needed</label>
+                            <select id="service" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600">
+                                <option value="">Select a service</option>
+                                <option value="renovation">House Renovations</option>
+                                <option value="maintenance">Building Maintenance</option>
+                                <option value="steelwork">Steelwork Construction</option>
+                                <option value="interior">Interior Fit-Outs</option>
+                                <option value="painting">Painting & Decorating</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Project Details</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary text-white font-semibold py-3 px-8 rounded-lg w-full">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-50 p-8 rounded-lg h-full">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="contact-icon text-white mr-4">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Phone</h4>
+                                    <p class="text-gray-600">065 987 2594</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="contact-icon text-white mr-4">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Email</h4>
+                                    <p class="text-gray-600">info@arxprojects.co.za</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="contact-icon text-white mr-4">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Service Area</h4>
+                                    <p class="text-gray-600">Serving residential and commercial clients throughout the region</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="contact-icon text-white mr-4">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg mb-1">Working Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                    <p class="text-gray-600">Saturday: 9:00 AM - 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-lg mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="https://www.facebook.com/share/1EbcwogaNs/" target="_blank" rel="noopener noreferrer" aria-label="ARX on Facebook" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-700 hover:bg-orange-600 hover:text-white transition duration-300">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" aria-label="ARX on Instagram" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-700 hover:bg-orange-600 hover:text-white transition duration-300" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                </a>
+                                <a href="#" aria-label="ARX on LinkedIn" class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-700 hover:bg-orange-600 hover:text-white transition duration-300" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                   
+</html>
