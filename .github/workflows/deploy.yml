@@ -4,6 +4,11 @@ on:
   push:
     branches: [ main ]
 
+# Grant the workflow the minimal write permissions needed to push the gh-pages branch
+permissions:
+  contents: write
+  pages: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
